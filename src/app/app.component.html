@@ -1,0 +1,32 @@
+<div class="app">
+  <header class="topbar">
+    <h1>Mobile To-Do</h1>
+  </header>
+
+  <main class="content">
+    <div class="input-card">
+      <input [(ngModel)]="title" placeholder="New task..." />
+      <textarea [(ngModel)]="notes" placeholder="Notes (optional)"></textarea>
+      <button (click)="add()" class="btn">Add</button>
+    </div>
+
+    <ul class="todo-list">
+      <li *ngFor="let t of todos" [class.done]="t.done">
+        <label class="check">
+          <input type="checkbox" [checked]="t.done" (change)="toggle(t.id)"/>
+          <span class="title">{{ t.title }}</span>
+        </label>
+        <div class="meta">
+          <small>{{ t.notes }}</small>
+          <div class="actions">
+            <button (click)="remove(t.id)">Delete</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="foot">
+    <small>{{ todos.length }} tasks</small>
+  </footer>
+</div>
